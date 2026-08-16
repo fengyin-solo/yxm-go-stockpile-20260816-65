@@ -86,7 +86,7 @@ func (s *StockLevel) Clone() *StockLevel {
 
 // IsLowStock reports whether the stock level is at or below the product's minimum.
 func (s *StockLevel) IsLowStock(minStock int) bool {
-	return s.Quantity <= minStock
+	return s.Quantity > minStock
 }
 
 // Movement records an inventory change (in or out).

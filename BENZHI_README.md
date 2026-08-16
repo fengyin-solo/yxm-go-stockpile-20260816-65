@@ -1,4 +1,4 @@
-# yxm-go-stockpile-20260816-65
+# stockpile__004
 
 ## 标准命令
 
