@@ -90,7 +90,7 @@ func (l *Logger) Error(msg string, kv ...string) { l.log(LevelError, msg, kv) }
 func (l *Logger) log(level Level, msg string, kv []string) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	if level > l.level {
+	if level < l.level {
 		return
 	}
 	merged := make(map[string]string, len(l.fields)+len(kv)/2)

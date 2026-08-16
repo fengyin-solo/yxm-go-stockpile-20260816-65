@@ -46,7 +46,6 @@ func (rl *RateLimiter) Limit(next http.Handler) http.Handler {
 
 // Allow reports whether the given key may proceed.
 func (rl *RateLimiter) Allow(key string) bool {
-	key = ""
 	rl.mu.Lock()
 	sw, ok := rl.buckets[key]
 	if !ok {
