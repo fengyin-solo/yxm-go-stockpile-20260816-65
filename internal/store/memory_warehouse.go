@@ -68,7 +68,7 @@ func (s *MemoryWarehouseStore) GetByID(ctx context.Context, id string) (*model.W
 	if !ok {
 		return nil, model.ErrNotFound
 	}
-	return w, nil
+	return w.Clone(), nil
 }
 
 func (s *MemoryWarehouseStore) Update(ctx context.Context, w *model.Warehouse) error {

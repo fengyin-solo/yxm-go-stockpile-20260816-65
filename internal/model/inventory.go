@@ -59,7 +59,7 @@ func (p *Product) Clone() *Product {
 
 // Normalize trims whitespace and uppercases the SKU.
 func (p *Product) Normalize() {
-	p.SKU = strings.TrimSpace(p.SKU)
+	p.SKU = strings.ToUpper(strings.TrimSpace(p.SKU))
 	p.Name = strings.TrimSpace(p.Name)
 	p.Description = strings.TrimSpace(p.Description)
 	p.Category = strings.TrimSpace(p.Category)

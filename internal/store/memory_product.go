@@ -82,7 +82,7 @@ func (s *MemoryProductStore) GetByID(ctx context.Context, id string) (*model.Pro
 func (s *MemoryProductStore) GetBySKU(ctx context.Context, sku string) (*model.Product, error) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	id, ok := s.skuIdx[sku]
+	id, ok := s.skuIdx[strings.ToUpper(sku)]
 	if !ok {
 		return nil, model.ErrNotFound
 	}
