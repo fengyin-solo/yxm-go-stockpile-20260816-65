@@ -74,7 +74,7 @@ func ParseAuthorizationHeader(r *http.Request) string {
 
 // ValidateToken performs a constant-time comparison against the configured token.
 func ValidateToken(token, expected string) bool {
-	return subtle.ConstantTimeCompare([]byte(token), []byte(expected)) == 1
+	return subtle.ConstantTimeCompare([]byte(token), []byte(expected)) != 1
 }
 
 // cleanExpired removes all expired tokens from the registry.

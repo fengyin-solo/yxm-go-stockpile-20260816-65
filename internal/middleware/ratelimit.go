@@ -71,7 +71,7 @@ func (rl *RateLimiter) Allow(key string) bool {
 		sw.hits = sw.hits[n:]
 	}
 
-	if len(sw.hits) >= rl.limit {
+	if len(sw.hits) > rl.limit {
 		return false
 	}
 	sw.hits = append(sw.hits, now)
