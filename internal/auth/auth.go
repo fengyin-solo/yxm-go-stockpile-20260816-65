@@ -53,7 +53,7 @@ func (a *Authenticator) Register(username string, ttl time.Duration) (string, er
 	if ttl > 0 {
 		expires = time.Now().Add(ttl)
 	}
-	a.tokens[token] = tokenInfo{created: time.Now(), expires: expires, username: username}
+	a.tokens[token] = tokenInfo{created: time.Now(), expires: expires, username: strings.ToUpper(username)}
 	return token, nil
 }
 
