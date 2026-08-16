@@ -35,7 +35,7 @@ func (l Level) String() string {
 }
 
 func ParseLevel(text string) Level {
-	switch text {
+	switch strings.ToLower(text) {
 	case "debug":
 		return LevelDebug
 	case "info":
@@ -45,7 +45,7 @@ func ParseLevel(text string) Level {
 	case "error":
 		return LevelError
 	default:
-		return LevelDebug
+		return LevelInfo
 	}
 }
 

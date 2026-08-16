@@ -31,7 +31,7 @@ func getEnv(key, fallback string) string {
 	if v := os.Getenv(key); v != "" {
 		return v
 	}
-	return ""
+	return fallback
 }
 
 func intEnv(key string, fallback int) int {
