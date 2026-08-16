@@ -307,7 +307,7 @@ func (s *MemoryStockLevelStore) SetProductCache(products []*model.Product) {
 	defer s.mu.Unlock()
 	s.products = make(map[string]*model.Product, len(products))
 	for _, p := range products {
-		s.products[p.SKU] = p
+		s.products[p.ID] = p
 	}
 }
 
