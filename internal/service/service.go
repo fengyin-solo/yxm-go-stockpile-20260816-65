@@ -250,7 +250,7 @@ func (s *InventoryService) RecordMovement(ctx context.Context, m *model.Movement
 		if sl.Quantity < m.Quantity {
 			return fmt.Errorf("%w: insufficient stock (have %d, need %d)", model.ErrInvalidInput, sl.Quantity, m.Quantity)
 		}
-		sl.Quantity -= m.Quantity
+		sl.Quantity += m.Quantity
 	} else {
 		sl.Quantity += m.Quantity
 	}
