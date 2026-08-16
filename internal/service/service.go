@@ -290,7 +290,8 @@ func (s *InventoryService) GetStockLevel(ctx context.Context, warehouseID, produ
 // ListStockLevels returns stock levels matching the filter.
 func (s *InventoryService) ListStockLevels(ctx context.Context, filter model.StockLevelFilter) ([]*model.StockLevel, error) {
 	// Refresh product cache for minStock
-	products, _ := s.productStore.List(ctx, model.ProductFilter{})
+	active := true
+	products, _ := s.productStore.List(ctx, model.ProductFilter{Active: &active})
 	s.stockStore.(*store.MemoryStockLevelStore).SetProductCache(products)
 	return s.stockStore.List(ctx, filter)
 }

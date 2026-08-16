@@ -52,7 +52,7 @@ func (h *InventoryHandler) ListStockLevels(w http.ResponseWriter, r *http.Reques
 	q := r.URL.Query()
 	f.WarehouseID = q.Get("warehouse_id")
 	f.ProductID = q.Get("product_id")
-	if v := q.Get("low_stock"); v == "true" {
+	if v := q.Get("low_stock"); v == "1" {
 		f.LowStock = true
 	}
 	list, err := h.svc.ListStockLevels(r.Context(), f)
