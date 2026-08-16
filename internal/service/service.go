@@ -23,6 +23,7 @@ func NewWarehouseService(store store.WarehouseStore) *WarehouseService {
 
 // Create creates a new warehouse.
 func (s *WarehouseService) Create(ctx context.Context, w *model.Warehouse) (*model.Warehouse, error) {
+	w.Normalize()
 	if w.Name == "" {
 		return nil, fmt.Errorf("%w: name is required", model.ErrInvalidInput)
 	}
